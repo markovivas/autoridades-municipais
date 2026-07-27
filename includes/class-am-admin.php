@@ -412,94 +412,99 @@ class AM_Admin {
 				</div>
 			</div>
 		</div>
-		<script>
-			(function() {
-				const uploadButton = document.getElementById('am-upload-photo');
-				const removeButton = document.getElementById('am-remove-photo');
-				const input = document.getElementById('am-person-photo-id');
-				const focusXInput = document.getElementById('am-person-photo-focus-x');
-				const focusYInput = document.getElementById('am-person-photo-focus-y');
-				const focusXRange = document.getElementById('am-person-photo-focus-x-range');
-				const focusYRange = document.getElementById('am-person-photo-focus-y-range');
-				const preview = document.getElementById('am-photo-preview');
-				const cropControls = document.getElementById('am-photo-crop-controls');
+<script>
+				(function() {
+				function initMediaUploader() {
+					var uploadButton = document.getElementById('am-upload-photo');
+					var removeButton = document.getElementById('am-remove-photo');
+					var input = document.getElementById('am-person-photo-id');
+					var focusXInput = document.getElementById('am-person-photo-focus-x');
+					var focusYInput = document.getElementById('am-person-photo-focus-y');
+					var focusXRange = document.getElementById('am-person-photo-focus-x-range');
+					var focusYRange = document.getElementById('am-person-photo-focus-y-range');
+					var preview = document.getElementById('am-photo-preview');
+					var cropControls = document.getElementById('am-photo-crop-controls');
 
-				if (!uploadButton || !window.wp || !wp.media) {
-					return;
-				}
-
-				let frame;
-
-				function renderPreview(url) {
-					if (!url) {
-						preview.innerHTML = '';
+					if (!uploadButton || !window.wp || !wp.media) {
+						setTimeout(initMediaUploader, 300);
 						return;
 					}
 
-					preview.innerHTML = '<img src="' + url + '" alt="" style="width:140px;height:140px;object-fit:cover;object-position:' + focusXInput.value + '% ' + focusYInput.value + '%;border-radius:16px;display:block;">';
-				}
+					var frame;
 
-				function syncCrop() {
-					focusXInput.value = focusXRange.value;
-					focusYInput.value = focusYRange.value;
-					const image = preview.querySelector('img');
-					if (image) {
-						image.style.objectPosition = focusXInput.value + '% ' + focusYInput.value + '%';
-					}
-				}
+					function renderPreview(url) {
+						if (!url) {
+							preview.innerHTML = '';
+							return;
+						}
 
-				uploadButton.addEventListener('click', function(event) {
-					event.preventDefault();
-
-					if (frame) {
-						frame.open();
-						return;
+						preview.innerHTML = '<img src="' + url + '" alt="" style="width:140px;height:140px;object-fit:cover;object-position:' + focusXInput.value + '% ' + focusYInput.value + '%;border-radius:16px;display:block;">';
 					}
 
-					frame = wp.media({
-						title: 'Selecionar foto da autoridade',
-						button: {
-							text: 'Usar esta imagem'
-						},
-						multiple: false
-					});
+					function syncCrop() {
+						focusXInput.value = focusXRange.value;
+						focusYInput.value = focusYRange.value;
+						const image = preview.querySelector('img');
+						if (image) {
+							image.style.objectPosition = focusXInput.value + '% ' + focusYInput.value + '%';
+						}
+					}
 
-					frame.on('select', function() {
-						const attachment = frame.state().get('selection').first().toJSON();
-						input.value = attachment.id || 0;
-						focusXRange.value = 50;
-						focusYRange.value = 50;
-						focusXInput.value = 50;
-						focusYInput.value = 50;
-						renderPreview(attachment.url);
-						removeButton.style.display = 'inline-block';
-						cropControls.style.display = 'block';
-					});
-
-					frame.open();
-				});
-
-				if (removeButton) {
-					removeButton.addEventListener('click', function(event) {
+					uploadButton.addEventListener('click', function(event) {
 						event.preventDefault();
-						input.value = 0;
-						focusXRange.value = 50;
-						focusYRange.value = 50;
-						focusXInput.value = 50;
-						focusYInput.value = 50;
-						preview.innerHTML = '';
-						removeButton.style.display = 'none';
-						cropControls.style.display = 'none';
+
+						if (frame) {
+							frame.open();
+							return;
+						}
+
+						frame = wp.media({
+							title: 'Selecionar foto da autoridade',
+							button: {
+								text: 'Usar esta imagem'
+							},
+							multiple: false
+						});
+
+						frame.on('select', function() {
+							const attachment = frame.state().get('selection').first().toJSON();
+							input.value = attachment.id || 0;
+							focusXRange.value = 50;
+							focusYRange.value = 50;
+							focusXInput.value = 50;
+							focusYInput.value = 50;
+							renderPreview(attachment.url);
+							removeButton.style.display = 'inline-block';
+							cropControls.style.display = 'block';
+						});
+
+						frame.open();
 					});
+
+					if (removeButton) {
+						removeButton.addEventListener('click', function(event) {
+							event.preventDefault();
+							input.value = 0;
+							focusXRange.value = 50;
+							focusYRange.value = 50;
+							focusXInput.value = 50;
+							focusYInput.value = 50;
+							preview.innerHTML = '';
+							removeButton.style.display = 'none';
+							cropControls.style.display = 'none';
+						});
+					}
+
+					if (focusXRange) {
+						focusXRange.addEventListener('input', syncCrop);
+					}
+
+					if (focusYRange) {
+						focusYRange.addEventListener('input', syncCrop);
+					}
 				}
 
-				if (focusXRange) {
-					focusXRange.addEventListener('input', syncCrop);
-				}
-
-				if (focusYRange) {
-					focusYRange.addEventListener('input', syncCrop);
-				}
+				initMediaUploader();
 			})();
 		</script>
 		<?php
