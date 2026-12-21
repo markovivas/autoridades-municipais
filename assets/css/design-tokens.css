@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Prefeitura de Três Corações — Design System
+   Arquivo: design-tokens.css
+   Versão: 1.2.2
+   Dependências: nenhuma
+
+   Camada de fundação: define cores, tipografia, espaçamento, raios, sombras,
+   movimento e dimensões. Não estiliza componentes.
+
+   Uso:
+     <link rel="stylesheet" href="design-tokens.css">
+     <link rel="stylesheet" href="components.css">
+
+   Observação sobre cores: os valores --ds-brand-* foram extraídos das logos
+   oficiais e são preservados sem alteração. Cores de ação e de texto usam
+   tons derivados com contraste verificado (WCAG 2.2 AA). A ação primária usa
+   o azul institucional derivado; o vermelho fica reservado a acentos de marca
+   e ao estado semântico de erro/perigo.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ========================================================================
+     01. CORES PRIMITIVAS — MARCA
+     Valores extraídos visualmente das logos fornecidas.
+     ======================================================================== */
+
+  --ds-brand-red: #EB3238;
+  --ds-brand-green: #85BD42;
+  --ds-brand-blue: #01AFEF;
+  --ds-brand-yellow: #FEC617;
+  --ds-brand-charcoal: #373536;
+
+  /* ========================================================================
+     02. CORES PRIMITIVAS — ESCALAS DERIVADAS
+     ======================================================================== */
+
+  /* Vermelho institucional */
+  --ds-red-50: #FDF2F2;
+  --ds-red-100: #FBE4E4;
+  --ds-red-200: #F6C6C8;
+  --ds-red-500: var(--ds-brand-red);
+  --ds-red-600: #C72A30;
+  --ds-red-700: #A91D23;
+  --ds-red-800: #8C171C;
+
+  /* Verde institucional */
+  --ds-green-50: #F0F8E8;
+  --ds-green-100: #E4F3D2;
+  --ds-green-200: #C7E5A8;
+  --ds-green-500: var(--ds-brand-green);
+  --ds-green-700: #2F6B1F;
+  --ds-green-800: #245417;
+
+  /* Azul institucional */
+  --ds-blue-50: #E8F7FD;
+  --ds-blue-100: #CFF0FC;
+  --ds-blue-200: #A5E3F9;
+  --ds-blue-500: var(--ds-brand-blue);
+  --ds-blue-600: #056B93;
+  --ds-blue-700: #075B7C;
+  --ds-blue-800: #06465F;
+
+  /* Amarelo institucional */
+  --ds-yellow-50: #FFF9E6;
+  --ds-yellow-100: #FEF3C7;
+  --ds-yellow-200: #FDE68A;
+  --ds-yellow-500: var(--ds-brand-yellow);
+  --ds-yellow-700: #7A5200;
+
+  /* Cinza carvão institucional */
+  --ds-charcoal-500: var(--ds-brand-charcoal);
+  --ds-charcoal-700: #292728;
+
+  /* Neutros de interface */
+  --ds-neutral-0: #FFFFFF;
+  --ds-neutral-50: #F8FAFC;
+  --ds-neutral-100: #F1F5F9;
+  --ds-neutral-200: #E2E8F0;
+  --ds-neutral-300: #CBD5E1;
+  --ds-neutral-400: #94A3B8;
+  --ds-neutral-500: #64748B;
+  --ds-neutral-600: #475569;
+  --ds-neutral-700: #334155;
+  --ds-neutral-800: #1E293B;
+  --ds-neutral-900: #0F172A;
+
+  /* ========================================================================
+     03. CORES SEMÂNTICAS
+     Tons fortes para texto, ícones e ações; tons suaves para fundos.
+     ======================================================================== */
+
+  /* Sucesso */
+  --ds-color-success: #15803D;
+  --ds-color-success-hover: #166534;
+  --ds-color-success-soft: #F0FDF4;
+  --ds-color-success-soft-strong: #DCFCE7;
+  --ds-color-success-border: #BBF7D0;
+  --ds-color-success-text: #166534;
+
+  /* Atenção */
+  --ds-color-warning: #B45309;
+  --ds-color-warning-hover: #92400E;
+  --ds-color-warning-soft: #FFFBEB;
+  --ds-color-warning-soft-strong: #FEF3C7;
+  --ds-color-warning-border: #FDE68A;
+  --ds-color-warning-text: #92400E;
+
+  /* Erro / perigo */
+  --ds-color-danger: #B91C1C;
+  --ds-color-danger-hover: #991B1B;
+  --ds-color-danger-active: #7F1D1D;
+  --ds-color-danger-soft: #FEF2F2;
+  --ds-color-danger-soft-strong: #FEE2E2;
+  --ds-color-danger-border: #FECACA;
+  --ds-color-danger-text: #991B1B;
+
+  /* Informação */
+  --ds-color-info: #0369A1;
+  --ds-color-info-hover: #075985;
+  --ds-color-info-soft: #F0F9FF;
+  --ds-color-info-soft-strong: #E0F2FE;
+  --ds-color-info-border: #BAE6FD;
+  --ds-color-info-text: #075985;
+
+  /* ========================================================================
+     04. PAPÉIS DE COR DA INTERFACE
+     Prefira estes tokens nos componentes e nas aplicações.
+     ======================================================================== */
+
+  /* Ação principal — azul institucional derivado, contraste 5,95:1 sobre branco.
+     O vermelho da marca fica reservado a acentos e ao estado de erro/perigo. */
+  --ds-color-primary: var(--ds-blue-600);          /* #056B93 */
+  --ds-color-primary-hover: var(--ds-blue-700);    /* #075B7C */
+  --ds-color-primary-active: var(--ds-blue-800);   /* #06465F */
+  --ds-color-primary-soft: var(--ds-blue-50);
+  --ds-color-primary-soft-strong: var(--ds-blue-100);
+  --ds-color-primary-border: var(--ds-blue-200);
+  --ds-color-on-primary: #FFFFFF;
+
+  /* Acentos decorativos (não usar como texto pequeno sobre branco) */
+  --ds-color-accent-red: var(--ds-red-500);
+  --ds-color-accent-green: var(--ds-green-500);
+  --ds-color-accent-blue: var(--ds-blue-500);
+  --ds-color-accent-yellow: var(--ds-yellow-500);
+  --ds-color-accent-charcoal: var(--ds-charcoal-500);
+
+  /* Superfícies */
+  --ds-color-background: var(--ds-neutral-50);
+  --ds-color-surface: var(--ds-neutral-0);
+  --ds-color-surface-subtle: var(--ds-neutral-100);
+  --ds-color-surface-inverse: var(--ds-charcoal-500);
+  --ds-color-surface-inverse-raised: #454243;
+
+  /* Texto */
+  --ds-color-text: var(--ds-neutral-900);
+  --ds-color-text-secondary: var(--ds-neutral-700);
+  --ds-color-text-muted: var(--ds-neutral-600);
+  --ds-color-text-placeholder: var(--ds-neutral-500);
+  --ds-color-text-disabled: var(--ds-neutral-600);
+  --ds-color-text-inverse: #FFFFFF;
+  --ds-color-text-inverse-muted: var(--ds-neutral-300);
+
+  /* Links */
+  --ds-color-link: var(--ds-blue-700);
+  --ds-color-link-hover: var(--ds-blue-800);
+
+  /* Bordas e divisores */
+  --ds-color-border: var(--ds-neutral-200);
+  --ds-color-border-subtle: var(--ds-neutral-100);
+  --ds-color-border-strong: var(--ds-neutral-500);
+  --ds-color-border-inverse: rgb(255 255 255 / 0.18);
+
+  /* Foco — anel azul escuro (7,51:1 sobre branco) */
+  --ds-color-focus: var(--ds-blue-700);
+  --ds-color-focus-inverse: var(--ds-yellow-500);
+  --ds-focus-halo: rgb(7 91 124 / 0.22);
+
+  /* Desabilitado */
+  --ds-color-disabled-bg: var(--ds-neutral-200);
+  --ds-color-disabled-surface: var(--ds-neutral-100);
+  --ds-color-disabled-border: var(--ds-neutral-200);
+  --ds-color-disabled-text: var(--ds-neutral-600);
+
+  /* Sobreposição */
+  --ds-color-backdrop: rgb(15 23 42 / 0.58);
+
+  /* ========================================================================
+     05. TIPOGRAFIA
+     Inter é a fonte preferencial. Para produção, prefira auto-hospedá-la;
+     a pilha de fallback garante funcionamento sem download.
+     ======================================================================== */
+
+  --ds-font-family-base: "Inter", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-family-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular",
+    Consolas, "Liberation Mono", monospace;
+
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+
+  --ds-font-size-xs: 0.75rem;    /* 12px */
+  --ds-font-size-sm: 0.875rem;   /* 14px */
+  --ds-font-size-md: 1rem;       /* 16px */
+  --ds-font-size-lg: 1.125rem;   /* 18px */
+  --ds-font-size-xl: 1.25rem;    /* 20px */
+  --ds-font-size-2xl: 1.5rem;    /* 24px */
+  --ds-font-size-3xl: 1.875rem;  /* 30px */
+  --ds-font-size-4xl: 2.25rem;   /* 36px */
+  --ds-font-size-display: clamp(2.25rem, 1.75rem + 2.25vw, 3.5rem);
+
+  --ds-line-height-tight: 1.15;
+  --ds-line-height-snug: 1.3;
+  --ds-line-height-normal: 1.5;
+  --ds-line-height-relaxed: 1.65;
+
+  --ds-letter-spacing-tight: -0.025em;
+  --ds-letter-spacing-normal: 0;
+  --ds-letter-spacing-wide: 0.05em;
+
+  /* ========================================================================
+     06. ESPAÇAMENTO — múltiplos de 4px
+     ======================================================================== */
+
+  --ds-space-0: 0;
+  --ds-space-1: 0.25rem;   /* 4px */
+  --ds-space-2: 0.5rem;    /* 8px */
+  --ds-space-3: 0.75rem;   /* 12px */
+  --ds-space-4: 1rem;      /* 16px */
+  --ds-space-5: 1.25rem;   /* 20px */
+  --ds-space-6: 1.5rem;    /* 24px */
+  --ds-space-8: 2rem;      /* 32px */
+  --ds-space-10: 2.5rem;   /* 40px */
+  --ds-space-12: 3rem;     /* 48px */
+  --ds-space-16: 4rem;     /* 64px */
+  --ds-space-20: 5rem;     /* 80px */
+  --ds-space-24: 6rem;     /* 96px */
+
+  /* ========================================================================
+     07. RAIOS DE BORDA
+     ======================================================================== */
+
+  --ds-radius-xs: 0.125rem;  /* 2px */
+  --ds-radius-sm: 0.25rem;   /* 4px */
+  --ds-radius-md: 0.5rem;    /* 8px */
+  --ds-radius-lg: 0.75rem;   /* 12px */
+  --ds-radius-xl: 1rem;      /* 16px */
+  --ds-radius-2xl: 1.5rem;   /* 24px */
+  --ds-radius-full: 9999px;
+
+  /* ========================================================================
+     08. SOMBRAS — elevação discreta
+     ======================================================================== */
+
+  --ds-shadow-xs: 0 1px 2px rgb(15 23 42 / 0.06);
+  --ds-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05),
+    0 1px 3px rgb(15 23 42 / 0.08);
+  --ds-shadow-md: 0 4px 12px rgb(15 23 42 / 0.08),
+    0 1px 3px rgb(15 23 42 / 0.05);
+  --ds-shadow-lg: 0 12px 28px rgb(15 23 42 / 0.14),
+    0 2px 6px rgb(15 23 42 / 0.06);
+  --ds-shadow-xl: 0 24px 48px rgb(15 23 42 / 0.2);
+
+  /* ========================================================================
+     09. MOVIMENTO
+     ======================================================================== */
+
+  --ds-duration-fast: 120ms;
+  --ds-duration-base: 180ms;
+  --ds-duration-slow: 280ms;
+  --ds-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* ========================================================================
+     10. LAYOUT E CAMADAS
+     ======================================================================== */
+
+  --ds-container-narrow: 48rem;   /* 768px */
+  --ds-container-max: 75rem;      /* 1200px */
+  --ds-container-wide: 85rem;     /* 1360px */
+  --ds-container-padding: clamp(1rem, 4vw, 2rem);
+  --ds-header-height: 4rem;
+
+  /* Breakpoints de referência (use os valores literais em @media) */
+  --ds-breakpoint-sm: 640px;
+  --ds-breakpoint-md: 768px;
+  --ds-breakpoint-lg: 1024px;
+  --ds-breakpoint-xl: 1280px;
+
+  --ds-z-base: 1;
+  --ds-z-sticky: 20;
+  --ds-z-dropdown: 30;
+  --ds-z-overlay: 40;
+  --ds-z-modal: 50;
+  --ds-z-toast: 60;
+
+  /* ========================================================================
+     11. CONTROLES E FOCO
+     ======================================================================== */
+
+  --ds-control-height-sm: 2.25rem;  /* 36px */
+  --ds-control-height-md: 2.75rem;  /* 44px */
+  --ds-control-height-lg: 3rem;     /* 48px */
+
+  --ds-icon-size-sm: 1rem;
+  --ds-icon-size-md: 1.25rem;
+  --ds-icon-size-lg: 1.5rem;
+
+  --ds-border-width: 1px;
+  --ds-focus-width: 3px;
+  --ds-focus-offset: 2px;
+}
