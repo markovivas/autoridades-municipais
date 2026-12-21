@@ -201,7 +201,7 @@ function lam_format_phone($telefone) {
 function lam_format_email($email, $nome = '') {
     $email = trim((string) $email);
     if (lam_is_empty_value($email)) {
-        return '<span class="lam-muted">—</span>';
+        return '<span class="lam-muted" aria-label="E-mail não informado">—</span>';
     }
 
     $label = $nome !== '' ? 'Ver e-mail de ' . $nome : 'Ver e-mail';
@@ -421,26 +421,17 @@ function lam_render_admin_page() {
     </div>
     <?php
 }
+
 /**
  * Frontend assets
  */
 function lam_register_assets() {
-    wp_register_style(
-        'lam-design-tokens',
-        LAM_PLUGIN_URL . 'assets/css/design-tokens.css',
-        array(),
-        LAM_VERSION
-    );
-    wp_register_style(
-        'lam-components',
-        LAM_PLUGIN_URL . 'assets/css/components.css',
-        array('lam-design-tokens'),
-        LAM_VERSION
-    );
+    // A interface consome os tokens/componentes do tema intranet-ds.
+    // Mantemos apenas o CSS/JS específicos do plugin.
     wp_register_style(
         'lam-style',
         LAM_PLUGIN_URL . 'assets/css/lam-style.css',
-        array('lam-components'),
+        array(),
         LAM_VERSION
     );
     wp_register_script(
@@ -454,8 +445,6 @@ function lam_register_assets() {
 add_action('wp_enqueue_scripts', 'lam_register_assets');
 
 function lam_enqueue_assets() {
-    wp_enqueue_style('lam-design-tokens');
-    wp_enqueue_style('lam-components');
     wp_enqueue_style('lam-style');
     wp_enqueue_script('lam-script');
 }
@@ -478,9 +467,19 @@ add_action('wp_enqueue_scripts', 'lam_maybe_enqueue_assets');
  */
 function lam_shortcode($atts = array()) {
     $rows = lam_get_autoridades();
+    lam_enqueue_assets();
+
     if (empty($rows)) {
-        lam_enqueue_assets();
-        return '<div class="lam"><div class="lam-empty">Nenhuma autoridade cadastrada no momento.</div></div>';
+        return ''
+            . '<div class="lam" data-lam-root>'
+            .   '<div class="lam-empty" role="status">'
+            .     '<div class="lam-empty__icon" aria-hidden="true">'
+            .       '<svg class="ds-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+            .     '</div>'
+            .     '<p class="lam-empty__title">Nenhuma autoridade cadastrada</p>'
+            .     '<p class="lam-empty__text">A lista ainda não possui registros. Quando houver dados disponíveis, eles serão exibidos aqui.</p>'
+            .   '</div>'
+            . '</div>';
     }
 
     $groups = lam_group_by_category($rows);
@@ -498,21 +497,21 @@ function lam_shortcode($atts = array()) {
         $index++;
     }
 
-    lam_enqueue_assets();
-
     $uid = 'lam-' . wp_unique_id();
+    $total = count($rows);
+    $cat_count = count($groups);
 
     ob_start();
     ?>
     <div class="lam" id="<?php echo esc_attr($uid); ?>" data-lam-root>
-        <div class="lam-header">
-            <div class="lam-header__text">
-                <p class="lam-eyebrow">Diretório oficial</p>
-                <h2 class="lam-title">Lista de Autoridades Municipais</h2>
-                <p class="lam-subtitle">Consulte os contatos das autoridades por categoria.</p>
+        <div class="lam-header ds-page-header">
+            <div class="ds-page-header__main">
+                <p class="ds-page-header__eyebrow">Diretório oficial</p>
+                <h2 class="ds-page-header__title">Lista de Autoridades Municipais</h2>
+                <p class="ds-page-header__description">Consulte os contatos das autoridades por categoria, com acesso rápido ao telefone e ao e-mail.</p>
             </div>
-            <div class="lam-actions">
-                <button type="button" class="ds-btn ds-btn--ghost lam-btn-export" data-lam-export="csv">
+            <div class="ds-page-header__actions lam-actions">
+                <button type="button" class="ds-btn ds-btn--secondary lam-btn-export" data-lam-export="csv">
                     <svg class="ds-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
                     Exportar CSV
                 </button>
@@ -523,21 +522,33 @@ function lam_shortcode($atts = array()) {
             </div>
         </div>
 
-        <div class="lam-filters" aria-label="Filtrar por categoria">
-            <button type="button" class="lam-filter-btn is-active" data-lam-filter="all">
-                <span class="lam-filter-btn__dot" aria-hidden="true"></span>
-                Todas
-                <span class="lam-filter-btn__count"><?php echo esc_html((string) count($rows)); ?></span>
-            </button>
-            <?php foreach ($groups as $cat => $items) :
-                $meta = $group_meta[$cat];
-                ?>
-                <button type="button" class="lam-filter-btn" data-lam-filter="<?php echo esc_attr($meta['slug']); ?>" style="--lam-cat-color: <?php echo esc_attr($meta['color']); ?>;">
+        <div class="lam-toolbar" aria-label="Filtros da lista">
+            <div class="lam-toolbar__meta">
+                <span class="lam-toolbar__meta-item">
+                    <strong class="lam-toolbar__meta-value"><?php echo esc_html((string) $total); ?></strong> autoridades
+                </span>
+                <span class="lam-toolbar__meta-sep" aria-hidden="true"></span>
+                <span class="lam-toolbar__meta-item">
+                    <strong class="lam-toolbar__meta-value"><?php echo esc_html((string) $cat_count); ?></strong> categorias
+                </span>
+            </div>
+            <p class="lam-toolbar__label" id="<?php echo esc_attr($uid); ?>-filter-label">Filtrar por categoria</p>
+            <div class="lam-filters" role="group" aria-labelledby="<?php echo esc_attr($uid); ?>-filter-label">
+                <button type="button" class="lam-filter-btn is-active" data-lam-filter="all" aria-pressed="true">
                     <span class="lam-filter-btn__dot" aria-hidden="true"></span>
-                    <?php echo esc_html($cat); ?>
-                    <span class="lam-filter-btn__count"><?php echo esc_html((string) $meta['count']); ?></span>
+                    <span class="lam-filter-btn__label">Todas</span>
+                    <span class="lam-filter-btn__count"><?php echo esc_html((string) $total); ?></span>
                 </button>
-            <?php endforeach; ?>
+                <?php foreach ($groups as $cat => $items) :
+                    $meta = $group_meta[$cat];
+                    ?>
+                    <button type="button" class="lam-filter-btn" data-lam-filter="<?php echo esc_attr($meta['slug']); ?>" aria-pressed="false" style="--lam-cat-color: <?php echo esc_attr($meta['color']); ?>;">
+                        <span class="lam-filter-btn__dot" aria-hidden="true"></span>
+                        <span class="lam-filter-btn__label"><?php echo esc_html($cat); ?></span>
+                        <span class="lam-filter-btn__count"><?php echo esc_html((string) $meta['count']); ?></span>
+                    </button>
+                <?php endforeach; ?>
+            </div>
         </div>
 
         <div class="lam-sections">
@@ -549,9 +560,12 @@ function lam_shortcode($atts = array()) {
                     <div class="lam-section__header">
                         <div class="lam-section__title-wrap">
                             <span class="lam-section__bar" aria-hidden="true"></span>
-                            <h3 class="lam-section__title"><?php echo esc_html($cat); ?></h3>
+                            <div class="lam-section__heading">
+                                <h3 class="lam-section__title"><?php echo esc_html($cat); ?></h3>
+                                <p class="lam-section__subtitle">Contatos institucionais da categoria</p>
+                            </div>
                         </div>
-                        <span class="lam-section__count"><?php echo esc_html((string) $meta['count']); ?> autoridade(s)</span>
+                        <span class="lam-section__count ds-badge"><?php echo esc_html((string) $meta['count']); ?> autoridade(s)</span>
                     </div>
                     <div class="ds-table-wrap lam-table-wrap">
                         <div class="ds-table-scroll lam-table-scroll" tabindex="0" role="region" aria-label="<?php echo esc_attr($table_label); ?>">
@@ -588,7 +602,10 @@ function lam_shortcode($atts = array()) {
             <?php endforeach; ?>
         </div>
 
-        <p class="lam-footer-note">Informações sujeitas a atualização.</p>
+        <p class="lam-footer-note">
+            <svg class="ds-icon lam-footer-note__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Informações sujeitas a atualização.</span>
+        </p>
     </div>
     <?php
     return ob_get_clean();

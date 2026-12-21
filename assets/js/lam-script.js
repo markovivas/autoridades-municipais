@@ -11,6 +11,15 @@
     });
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
   function init(root) {
     if (!root || root.dataset.lamReady === '1') return;
     root.dataset.lamReady = '1';
@@ -98,7 +107,8 @@
             var cargo = cells[1].textContent.trim();
             var autoridade = cells[2].textContent.trim();
             var telefone = cells[3].textContent.replace(/\s+/g, ' ').trim();
-            if (telefone.toLowerCase() === 'não informado' || telefone.toLowerCase() === 'nao informado') {
+            var telefoneNorm = telefone.toLowerCase();
+            if (telefoneNorm === 'não informado' || telefoneNorm === 'nao informado' || telefoneNorm === 'nǜo informado') {
               telefone = '';
             }
 
@@ -146,7 +156,7 @@
           return;
         }
 
-        var titleEl = root.querySelector('.lam-title');
+        var titleEl = root.querySelector('.lam-title, .ds-page-header__title');
         var title = titleEl ? titleEl.textContent.trim() : 'Lista de Autoridades Municipais';
 
         var sectionsHtml = [];
@@ -187,19 +197,20 @@
             '<meta name="viewport" content="width=device-width, initial-scale=1">' +
             '<title>' + escapeHtml(title) + '</title>' +
             '<style>' +
-              'body{font-family:"Segoe UI",Arial,sans-serif;margin:24px;color:#0f172a;}' +
-              'h1{font-size:24px;margin:0 0 4px;}' +
+              'body{font-family:"Inter","Segoe UI",Arial,sans-serif;margin:24px;color:#0f172a;line-height:1.45;}' +
+              'h1{font-size:24px;margin:0 0 4px;letter-spacing:-0.01em;}' +
               '.subtitle{margin:0 0 20px;color:#475569;font-size:13px;}' +
-              '.print-section{margin:0 0 22px;page-break-inside:avoid;}' +
-              '.print-section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #334155;padding-bottom:6px;margin-bottom:8px;}' +
-              '.print-section-header h2{margin:0;font-size:16px;}' +
-              '.print-section-header .count{font-size:12px;color:#475569;}' +
+              '.print-section{margin:0 0 24px;page-break-inside:avoid;}' +
+              '.print-section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #334155;padding-bottom:8px;margin-bottom:10px;}' +
+              '.print-section-header h2{margin:0;font-size:16px;color:#0f172a;}' +
+              '.print-section-header .count{font-size:12px;color:#475569;white-space:nowrap;}' +
               'table{width:100%;border-collapse:collapse;font-size:12px;}' +
-              'th,td{border:1px solid #cbd5e1;padding:7px 8px;text-align:left;vertical-align:top;}' +
-              'th{background:#f1f5f9;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#334155;}' +
-              'a{color:#0f172a;text-decoration:none;}' +
+              'th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top;}' +
+              'th{background:#f8fafc;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#334155;font-weight:700;}' +
+              'tbody tr:nth-child(even){background:#fcfdff;}' +
+              'a{color:#075b7c;text-decoration:none;}' +
               '.lam-muted{color:#64748b;font-style:italic;}' +
-              '.lam-person-name{font-weight:600;}' +
+              '.lam-person-name,.ds-table__primary{font-weight:600;color:#0f172a;}' +
               '@media print{body{margin:10mm;}}' +
             '</style>' +
           '</head>' +
@@ -216,15 +227,6 @@
         printWindow.document.close();
       });
     }
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
   }
 
   function boot() {
